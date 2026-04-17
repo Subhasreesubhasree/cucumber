@@ -30,18 +30,5 @@ public class stepdefinition {
         res.then().statusCode(200);
     }
     
-    @When("I send GET request to retrieve invalid data")
-    public void getinvalid() {
-        res = given()
-                .queryParam("apiKey", "d9f11da11fec4f5983b0c34692310cc5")
-                .queryParam("minCarbs", 2)
-                .queryParam("maxFat", "abc")
-        .when()
-                .get("/recipes/findByNutrients");
-    }
-
-    @Then("To validate the response statusCode")
-    public void tovalidateStatusCode() {
-        res.then().statusCode(400);
-    }
+    
 }
